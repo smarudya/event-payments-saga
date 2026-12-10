@@ -482,3 +482,17 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+## Secrets / local state (never commit)
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+appsettings.*.local.json
+*.tfstate
+*.tfstate.*
+*.db
+*.db-shm
+*.db-wal
+TestResults/
