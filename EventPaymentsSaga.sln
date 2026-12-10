@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C11A1BB1-9D60-4972-B03B-98AC5B1FB31A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payments.Api", "src\Payments.Api\Payments.Api.csproj", "{31E1FA0D-78F9-419F-930A-DD998679130A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F7184840-5ABF-4C7A-9A90-F8825D426952}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payments.Tests", "tests\Payments.Tests\Payments.Tests.csproj", "{654FD040-6CA3-45E2-9FF5-27BE1614E770}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31E1FA0D-78F9-419F-930A-DD998679130A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31E1FA0D-78F9-419F-930A-DD998679130A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31E1FA0D-78F9-419F-930A-DD998679130A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31E1FA0D-78F9-419F-930A-DD998679130A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{654FD040-6CA3-45E2-9FF5-27BE1614E770}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{654FD040-6CA3-45E2-9FF5-27BE1614E770}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{654FD040-6CA3-45E2-9FF5-27BE1614E770}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{654FD040-6CA3-45E2-9FF5-27BE1614E770}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{31E1FA0D-78F9-419F-930A-DD998679130A} = {C11A1BB1-9D60-4972-B03B-98AC5B1FB31A}
+		{654FD040-6CA3-45E2-9FF5-27BE1614E770} = {F7184840-5ABF-4C7A-9A90-F8825D426952}
+	EndGlobalSection
+EndGlobal
