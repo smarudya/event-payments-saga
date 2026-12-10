@@ -50,19 +50,41 @@ public static class PaymentEndpoints
 
     public static IEndpointRouteBuilder MapPaymentEndpoints(this IEndpointRouteBuilder app)
     {
-        var payments = app.MapGroup("/payments");
-        payments.MapPost("/", CreatePayment);
-        payments.MapGet("/{id:guid}", GetPayment);
+        var payments = app.MapGroup("/payments").WithTags("Payments");
+        payments.MapPost("/", CreatePayment)
+            .WithName("CreatePayment")
+            .WithSummary("Create and run a payment (requires Idempotency-Key)")
+            .Produces<PaymentResponse>(StatusCodes.Status201Created)
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+        payments.MapGet("/{id:guid}", GetPayment)
+            .WithName("GetPayment")
+            .Produces<PaymentResponse>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
         payments.MapPost("/{id:guid}/capture", async (Guid id, PaymentSaga saga) =>
-            Results.Ok(PaymentResponse.From(await saga.CaptureAsync(id))));
+                Results.Ok(PaymentResponse.From(await saga.CaptureAsync(id))))
+            .WithName("CapturePayment")
+            .Produces<PaymentResponse>()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
         payments.MapPost("/{id:guid}/cancel", async (Guid id, CancelPaymentRequest? body, PaymentSaga saga) =>
-            Results.Ok(PaymentResponse.From(await saga.CancelAsync(id, body?.Reason))));
+                Results.Ok(PaymentResponse.From(await saga.CancelAsync(id, body?.Reason))))
+            .WithName("CancelPayment")
+            .WithSummary("Compensating cancel: void an Authorized payment")
+            .Produces<PaymentResponse>()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
 
         app.MapGet("/audit", (IPaymentStore store, Guid? paymentId, int? limit) =>
-            Results.Ok(store.GetAudit(paymentId, Math.Clamp(limit ?? 100, 1, 500))));
+                Results.Ok(store.GetAudit(paymentId, Math.Clamp(limit ?? 100, 1, 500))))
+            .WithTags("Operations")
+            .WithName("GetAudit");
 
         app.MapGet("/outbox", (IPaymentStore store, Guid? paymentId, bool? pendingOnly) =>
-            Results.Ok(store.GetOutbox(paymentId, pendingOnly ?? false)));
+                Results.Ok(store.GetOutbox(paymentId, pendingOnly ?? false)))
+            .WithTags("Operations")
+            .WithName("GetOutbox");
 
         return app;
     }
